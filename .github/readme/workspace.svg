@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">A Ryspar handoff, illustrated</title>
+  <desc id="desc">Claude Code reproduces a volume bug. Codex changes the fallback so a saved zero stays zero. The diff and two passing tests sit beside the conversation.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0.8">
+      <stop stop-color="#1b115d"/>
+      <stop offset=".46" stop-color="#6737dd"/>
+      <stop offset="1" stop-color="#a59dff"/>
+    </linearGradient>
+    <linearGradient id="violet" x1=".15" y1=".1" x2=".88" y2=".84">
+      <stop stop-color="#cac1ff"/>
+      <stop offset=".27" stop-color="#9c81fc"/>
+      <stop offset=".62" stop-color="#5a28e3"/>
+      <stop offset="1" stop-color="#251271"/>
+    </linearGradient>
+    <linearGradient id="blue" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#b7e3ff"/>
+      <stop offset=".52" stop-color="#6279fc"/>
+      <stop offset="1" stop-color="#2a0da5"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".4" y2="1">
+      <stop stop-color="#fff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#b9afff" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="thread" x2=".94" y2=".65">
+      <stop stop-color="#201f2a"/>
+      <stop offset="1" stop-color="#15151a"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-25%" width="130%" height="160%">
+      <feGaussianBlur stdDeviation="19"/>
+    </filter>
+    <clipPath id="card"><rect width="1200" height="660" rx="26"/></clipPath>
+    <clipPath id="window"><rect x="66" y="58" width="1068" height="544" rx="21"/></clipPath>
+    <path id="wave" d="M-60 232 C230 -275 610 466 935 80 S1387 49 1430 122"/>
+    <g id="ribbon" fill="none" stroke="white" stroke-width="1.2">
+      <use xlink:href="#wave"/>
+      <use xlink:href="#wave" y="9"/>
+      <use xlink:href="#wave" y="18"/>
+      <use xlink:href="#wave" y="27"/>
+      <use xlink:href="#wave" y="36"/>
+      <use xlink:href="#wave" y="45"/>
+      <use xlink:href="#wave" y="54"/>
+      <use xlink:href="#wave" y="63"/>
+    </g>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; font-size: 21px; fill: #efeff5 }
+      .strong { font-weight: 600 }
+      .sub { fill: #b6b6c4; font-size: 19px }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 20px }
+      .green { fill: #85e9ad }
+      .rule { stroke: #37363f; stroke-width: 1.5 }
+    </style>
+  </defs>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="660" fill="url(#sky)"/>
+    <path fill="url(#violet)" d="M-90 283 C170 -309 550 479 918 43 S1380 42 1400 61 V700 H-90Z"/>
+    <use xlink:href="#ribbon" opacity=".26" transform="translate(-45 -74)"/>
+    <use xlink:href="#ribbon" opacity=".16" transform="translate(-45 -2)"/>
+    <path fill="url(#blue)" d="M-20 408 Q136 876 686 568 T1270 218 V720 H-20Z"/>
+    <use xlink:href="#ribbon" opacity=".23" transform="translate(1210 720) rotate(180)"/>
+    <use xlink:href="#ribbon" opacity=".18" transform="translate(1210 648) rotate(180)"/>
+    <rect x="63" y="76" width="1074" height="544" rx="26" fill="#140639" opacity=".57" filter="url(#shadow)"/>
+  </g>
+
+  <g clip-path="url(#window)">
+    <rect x="66" y="58" width="1068" height="544" fill="#101014"/>
+    <rect x="66" y="58" width="1068" height="64" fill="#212127"/>
+    <rect x="66" y="122" width="550" height="480" fill="url(#thread)"/>
+    <g transform="translate(98 90)">
+      <circle r="7" fill="#ff6960"/>
+      <circle cx="23" r="7" fill="#ffbf49"/>
+      <circle cx="46" r="7" fill="#57d072"/>
+    </g>
+    <text x="180" y="97" class="sub">Soundcheck</text>
+    <text x="307" y="97" style="fill:#868498">/</text>
+    <text x="335" y="97" class="strong">Keep mute on reload</text>
+    <g stroke="#c7c4d5" stroke-width="2" stroke-linecap="round" fill="none" transform="translate(916 90)">
+      <circle cx="0" cy="-8" r="3"/>
+      <circle cx="0" cy="8" r="3"/>
+      <circle cx="13" cy="-8" r="3"/>
+      <path d="M0 -5V5M0 5C0 -1 13 3 13 -5"/>
+    </g>
+    <text class="sub" x="1104" y="97" text-anchor="end">fix/restore-volume</text>
+    <path class="rule" d="M66 122H1134M616 122V602M616 386H1134"/>
+
+    <!-- The thread and the handoff -->
+    <rect x="157" y="151" width="429" height="92" rx="20" fill="#363347"/>
+    <text x="180" y="188">Mute the player, then reload the page.</text>
+    <text x="180" y="218">Why does it come back at 50%?</text>
+    <circle cx="106" cy="286" r="7" fill="#f3ab84"/>
+    <text class="strong" x="126" y="293">Claude Code</text>
+    <text x="99" y="330">I reproduced it in a test. The player treats</text>
+    <text x="99" y="360">a saved volume of 0 as a missing value.</text>
+
+    <path class="rule" d="M98 408H237M454 408H585"/>
+    <path d="M258 402v5a4 4 0 0 0 4 4h12m-5-5 5 5-5 5" stroke="#bfa9ff" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="285" y="415" style="font-size:19px;fill:#c1adff">Handoff to Codex</text>
+
+    <circle cx="106" cy="463" r="7" fill="#72abff"/>
+    <text class="strong" x="126" y="470">Codex</text>
+    <text x="99" y="508">Fixed. The player now defaults to 50% only</text>
+    <text x="99" y="538">when there’s no saved volume.</text>
+
+    <!-- Changes -->
+    <text x="646" y="166" class="strong">Changes</text>
+    <text x="756" y="166" class="sub">volume.js</text>
+    <text x="1031" y="166" class="mono green">+1</text>
+    <text x="1074" y="166" class="mono" style="fill:#ff9d9e">-1</text>
+    <path class="rule" d="M616 190H1134"/>
+    <rect x="616" y="245" width="518" height="40" fill="#381e29"/>
+    <rect x="616" y="285" width="518" height="40" fill="#112e27"/>
+    <rect x="850" y="249" width="36" height="32" rx="5" fill="#773345"/>
+    <rect x="850" y="289" width="36" height="32" rx="5" fill="#1b5d46"/>
+    <text x="646" y="230" class="mono"><tspan fill="#c3a6ff">function</tspan> <tspan fill="#97c6ff">restoreVolume</tspan>(saved) {</text>
+    <text x="646" y="272" class="mono" style="fill:#ffc0c5">-<tspan x="690">return saved</tspan><tspan x="868" text-anchor="middle">||</tspan><tspan x="900">0.5</tspan></text>
+    <text x="646" y="312" class="mono" style="fill:#a5f4c2">+<tspan x="690">return saved</tspan><tspan x="868" text-anchor="middle">??</tspan><tspan x="900">0.5</tspan></text>
+    <text x="646" y="354" class="mono">}</text>
+
+    <!-- Verification -->
+    <text x="646" y="429" class="strong">Terminal</text>
+    <text x="646" y="469" class="mono"><tspan fill="#bba7ff">$</tspan> npm test -- volume</text>
+    <path d="M647 504l5 5 10-12m-15 42 5 5 10-12" fill="none" stroke="#85e9ad" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="678" y="510" class="mono">keeps 0% after reload</text>
+    <text x="678" y="545" class="mono">defaults to 50% on first play</text>
+  </g>
+  <rect x="66" y="58" width="1068" height="544" rx="21" fill="none" stroke="url(#edge)" stroke-width="2"/>
+</svg>
