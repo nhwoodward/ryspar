@@ -1,5 +1,5 @@
 <div align="center">
-  <h1><img src="./.github/readme/ryspar.png" width="92" alt=""><br>Ryspar</h1>
+  <h1>Ryspar</h1>
   <p><strong>Switch coding agents. Keep the thread.</strong><br>
   A local-first workspace for your Git projects.</p>
   <p>
@@ -12,13 +12,6 @@
     <a href="https://github.com/nhwoodward/ryspar/issues">Feedback</a>
   </p>
 </div>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="./.github/readme/workspace-mobile.svg">
-    <img src="./.github/readme/workspace.svg" width="1200" alt="Illustrated Ryspar thread. Claude Code reproduces a mute bug, Codex fixes it, and the diff and two passing tests appear beside the conversation.">
-  </picture>
-</p>
 
 ## One bug, two agents
 
