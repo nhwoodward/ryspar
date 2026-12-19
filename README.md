@@ -1,9 +1,10 @@
 <div align="center">
+  <img src="./.github/readme/ryspar.svg" width="76" alt="">
   <h1>Ryspar</h1>
-  <p><strong>Switch coding agents. Keep the thread.</strong><br>
-  A local-first workspace for your Git projects.</p>
+  <p><strong>A desktop workspace for your coding agents.</strong><br>
+  Start a thread, review the diff and run tests in the same window.</p>
   <p>
-    <a href="#one-bug-two-agents">Workflow</a>
+    <a href="#a-search-for-yosemite">Walkthrough</a>
     &nbsp;·&nbsp;
     <a href="#supported-agents">Agents</a>
     &nbsp;·&nbsp;
@@ -13,17 +14,29 @@
   </p>
 </div>
 
-## One bug, two agents
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/new-dark.png">
+  <img src="./.github/readme/new-light.png" width="1220" alt="A new Ryspar thread in the Summit project, with the project’s other threads in the sidebar and the branch and agent selectors in the composer.">
+</picture>
 
-> I muted the player. When I refreshed the page, the music came back at half volume.
+## A search for Yosemite
 
-Imagine a listener opens this GitHub issue. In Ryspar, choose **Code review → Send to agent**. The issue opens in a draft thread, ready for your instructions.
+In Summit, a sample hiking app, typing `Mist` finds Mist Trail. Typing `Yosemite` finds nothing, even though the trail is in Yosemite National Park.
 
-1. **Reproduce it with Claude Code.** Ask for a failing test. The player saves `0` correctly, but reads it back as if the setting were missing.
-2. **Hand the thread to Codex.** Ryspar passes along the task context and keeps the same checkout. Codex can run the failing test and change `saved || 0.5` to `saved ?? 0.5`.
-3. **Check it yourself.** Read the diff, run both tests in the terminal and refresh the player in the browser. A new listener starts at 50%. A muted player stays silent.
+Open the project in Ryspar, choose an agent and start a thread.
 
-The conversation, tools and changes stay together whether you use one agent or switch halfway through.
+> Let hikers search by park name as well as trail name.
+
+Click **Review** on the reply. The diff opens beside the conversation, so you can see exactly what changed. The new line checks the park name and keeps the original trail match.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./.github/readme/diff-dark.png">
+  <img src="./.github/readme/diff-light.png" width="1540" alt="Ryspar showing two turns of the search conversation beside the Git diff for search.ts and two tests in search.test.ts.">
+</picture>
+
+_The Ryspar desktop app with a scripted conversation and a real Git diff._
+
+Ask for a test in the same thread or hand it off to another agent. Run the tests in the terminal and try both searches. Now `yosemite` finds the trail and `Mist` still works.
 
 ## Supported agents
 
