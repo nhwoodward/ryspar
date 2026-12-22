@@ -8,7 +8,7 @@
     &nbsp;·&nbsp;
     <a href="#supported-agents">Agents</a>
     &nbsp;·&nbsp;
-    <a href="#release-status">Releases</a>
+    <a href="#download">Download</a>
     &nbsp;·&nbsp;
     <a href="https://github.com/nhwoodward/ryspar/issues">Feedback</a>
   </p>
@@ -58,11 +58,11 @@ You don’t need a Ryspar account or subscription. Each provider sets its own mo
 | **Mates** (Beta)  | Ask the Coordinator to delegate a task to a specialist, then review the result.       |
 | **SSH**           | Connect to a Linux host or Mac. Your files, terminal and agents stay on that machine. |
 
-## Release status
+## Download
 
-**Ryspar is in development.** The source and desktop installers for macOS, Windows and Linux aren’t public yet.
+Ryspar 2 is available for Macs with Apple silicon, Windows (x64) and Linux (x64). Download it from [ryspar.dev](https://ryspar.dev/download) or from [GitHub Releases](https://github.com/nhwoodward/ryspar/releases/latest), where you’ll also find the release notes.
 
-Select **Watch → Custom → Releases** at the top of this repository to get notified when the first build is available. Installers and release notes will appear on [GitHub Releases](https://github.com/nhwoodward/ryspar/releases).
+The Windows installer isn’t signed, so Windows may show a warning before it runs. The source code isn’t public.
 
 Have a workflow you’d like Ryspar to support? [Open an issue](https://github.com/nhwoodward/ryspar/issues/new) and tell us which agents you use and where you get stuck.
 
